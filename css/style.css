@@ -1,0 +1,116 @@
+body {
+    width: 100%;
+    height: 1000vh;
+    margin: 0;
+    padding: 0;
+    background: #8b8a8a;
+    position: fixed;
+}
+
+ul {
+    list-style: none;
+    justify-content: center;
+    display: flex;
+    gap: 2%;
+    margin: 20px 0px 0px 0px;
+}
+
+ul li a {
+    text-decoration: none;
+    color: rgb(255 255 255);
+    text-decoration: none;
+    font-size: 20px;
+}
+
+nav {
+    margin: 0px 0px 0px 900px;
+}
+
+nav ul li a:hover {
+    color: rgb(149, 169, 236);
+}
+
+a:visited {
+    color: rgb(56, 112, 243);
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 8%;
+    background-color: rgb(0, 0, 0);
+    z-index: 1000px;
+}
+
+.list {
+    position: absolute;
+    margin: 10px 0px 0px 10px;
+}
+
+.user {
+    color: rgb(255 255 255);
+    overflow: left;
+    position: absolute;
+    margin: 10px 0px 0px 70px;
+}
+
+.email {
+    border: none;
+    width: 50%;
+    padding: 2% 0% 2% 2%;
+    border-radius: 5px;
+}
+
+.cname {
+    border: none;
+    width: 50%;
+    padding: 2% 0% 2% 2%;
+    border-radius: 5px;
+}
+
+.mess {
+    border: none;
+    width: 50%;
+    padding: 2% 0% 15% 2%;
+    border-radius: 5px;
+}
+
+.div {
+    margin: 80px 0px 0px 0px;
+}
+
+.talk {
+    position: absolute;
+    margin: 90px 0px 0px 690px;
+    color: rgb(255 255 255);
+    font-size: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+.submit {
+    padding: 15px 175px 10px 150px;
+    border-radius: 5px;
+    border: none;
+    background-color: rgb(5, 0, 75);
+    color: white;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background-color: rgb(107, 110, 118);
+}
+
+.cap {
+    position: absolute;
+    margin: -380px 0px 0px 200px;
+    font-family: 'Arial', sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+    text-align: justify;
+} 
