@@ -1,0 +1,38 @@
+[33mcommit 21127bd7107a621799908c3e539cd16150ed313b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mcopy[m[33m)[m
+Author: messy332 <parparcristoria902@gmail.com>
+Date:   Sun Aug 3 11:05:34 2025 +0800
+
+    Changes in dashboard.css and php
+
+[1mdiff --git a/css/dashboard.css b/css/dashboard.css[m
+[1mindex 6569551..8ddf4bd 100644[m
+[1m--- a/css/dashboard.css[m
+[1m+++ b/css/dashboard.css[m
+[36m@@ -86,8 +86,10 @@[m [mnav ul button a {[m
+     width: 50px;    [m
+ }[m
+ .name{[m
+[31m-    position: absolute;[m
+[31m-    margin: 0px 0px 0px 15px;[m
+[32m+[m[32m    -webkit-box: flex;[m
+[32m+[m[32m    display: flex;[m
+[32m+[m
+[32m+[m[32m    margin: -20px 0px 0px 15px;[m
+     height: 200px;[m
+     width: 200px;    [m
+ }[m
+[1mdiff --git a/dashboard.php b/dashboard.php[m
+[1mindex 7d8b935..428b85c 100644[m
+[1m--- a/dashboard.php[m
+[1m+++ b/dashboard.php[m
+[36m@@ -127,8 +127,8 @@[m [mif (isset($_POST['sub'])) {[m
+             <?php endif; ?>[m
+         }[m
+     </script>[m
+[31m-    <link rel="stylesheet" href="../clinic_system/js/dashboard.js">[m
+[31m-    <link rel="stylesheet" href="../clinic_system/css/dashboard.css">[m
+[32m+[m[32m    <script src="../clinic_system/js/dashboard.js?<?php echo time(); ?>"></script>[m
+[32m+[m[32m    <link rel="stylesheet" href="../clinic_system/css/dashboard.css?<?php echo time(); ?>">[m
+     <link rel="icon" type="image/png" sizes="64x64" href="../clinic_system/image/logo.png">[m
+     <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Noto+Sans+JP&family=Noto+Sans+TC&display=swap" rel="stylesheet">[m
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">[m

@@ -164,7 +164,7 @@ if (isset($_POST['sub'])) {
                     <li><a href="logout.php">Logout</a></li>
                 <?php endif; ?>
             <?php else: ?>
-                <li><button><a href="registration.php">SIGN UP/LOG IN</a></button></li>
+                <li><button><a href="registration.php" class="button">SIGN UP/LOG IN</a></button></li>
             <?php endif; ?>
         </ul>
     </nav>
