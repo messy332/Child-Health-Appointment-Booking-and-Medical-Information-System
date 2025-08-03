@@ -1,262 +1,210 @@
 <?php
-
-session_start();
-
-
 include 'connection.php';
 
-if (isset($_GET['id'])) {
-    $id = mysqli_real_escape_string($connect, $_GET['id']);
-    $sql = "SELECT * FROM `reviews` WHERE ID = '$id'";
+$id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+if ($id) {
+    $sql = "SELECT * FROM `reviews` WHERE ID = $id";
     $result = mysqli_query($connect, $sql);
-    if ($result && mysqli_num_rows($result) > 0) {
-        $row = mysqli_fetch_assoc($result);
-    } else {
-        die("Record not found.");
-    }
+    $row = mysqli_fetch_assoc($result);
 }
 
-if (isset($_POST['update'])) {
-    $id = mysqli_real_escape_string($connect, $_GET['id']);
-    $name = mysqli_real_escape_string($connect, $_POST['name']);
-    $age = mysqli_real_escape_string($connect, $_POST['age']);
-    $rate = mysqli_real_escape_string($connect, $_POST['rate']);
-    $feedback = mysqli_real_escape_string($connect, $_POST['feedback']);
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
+    $name = $_POST['name'];
+    $age = $_POST['age'];
+    $rate = $_POST['rate'];
+    $feedback = $_POST['feedback'];
 
-    if (
-        ctype_lower(substr($name, 0, 1)) ||
-        ctype_lower(substr($feedback, 0, 1))
-    ) {
-        $error = "The First Character it must be Capital Letter.";
+    $sql = "UPDATE `reviews` SET 
+                `name` = '$name', 
+                `age` = '$age', 
+                `rate` = '$rate', 
+                `feedback` = '$feedback' 
+            WHERE ID = $id";
+
+    if (mysqli_query($connect, $sql)) {
+        header('Location: admin.php#reviews');
+        exit;
     } else {
-        $sql = "UPDATE `reviews` SET 
-                `name` = '$name',
-                `age` = '$age',
-                `rate` = '$rate',
-                `feedback` = '$feedback'
-            WHERE ID = '$id'";
-
-        if (mysqli_query($connect, $sql)) {
-            header('Location: admin.php#reviews');
-            exit();
-        } else {
-            die("Update Failed: " . mysqli_error($connect));
-        }
+        die("Update Failed: " . mysqli_error($connect));
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
     <title>Edit Review</title>
-    <link rel="icon" type="image/png" href="image/logo.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/kTcW2VlzDkVHk4MQop1h6S1qq9nEOG+Sl6sS4eE7xkFhMzB/fjptxZ9+vlyrA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
-        * {
-            box-sizing: border-box;
+        /* Floating Window Styling for Appointment Schedule */
+        #scheduleTable {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            text-align: center;
+            border: 1px solid #ddd;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        #scheduleTable button {
+            background-color: #f44336;
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        #scheduleTable button:hover {
+            background-color: #e53935;
+        }
+
+        #scheduleTable button:last-of-type {
+            background-color: #102E50;
+        }
+
+        #scheduleTable button:last-of-type:hover {
+            background-color: #0d2642;
+        }
+
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
         }
 
         body {
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-                url('image/clinic.jpg') no-repeat center center fixed;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url('image/clinic.jpg') no-repeat center center fixed;
             background-size: cover;
+            height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            overflow: hidden;
         }
 
-        .floating-form-container {
-            background: rgba(255, 255, 255, 0.25);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 16px;
-            padding: 2rem;
-            width: 90%;
+        .appointment-container {
             max-width: 500px;
+            padding: 30px 25px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        .appointment-container h1 {
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 25px;
             color: #333;
         }
 
-        .floating-form-container h1 {
-            text-align: center;
-            margin-bottom: 1.5rem;
-            color: #222;
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
         }
 
-        label {
-            display: block;
-            margin-top: 1rem;
-            font-weight: 600;
+        .form-group label {
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 5px;
         }
 
-        input[type="text"],
-        input[type="tel"],
-        input[type="email"],
-        input[type="date"],
-        select,
-        textarea {
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 8px 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #fefefe;
+        }
+
+        input[type="submit"] {
             width: 100%;
-            padding: 0.6rem;
-            margin-top: 0.5rem;
-            border: none;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.9);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        input[type="submit"],
-        button {
-            width: 100%;
-            padding: 0.75rem;
-            margin-top: 1.5rem;
-            background-color: #007bff;
+            margin-top: 20px;
+            padding: 12px;
+            font-size: 15px;
+            background-color: #608BC1;
             color: white;
             border: none;
-            border-radius: 10px;
-            font-size: 1rem;
+            border-radius: 8px;
             cursor: pointer;
             transition: background-color 0.3s ease;
         }
 
-        button:hover,
         input[type="submit"]:hover {
-            background-color: #0056b3;
-        }
-
-        .floating-form-container a button {
-            background-color: #6c757d;
-            margin-top: 0.5rem;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            justify-content: center;
-            align-items: center;
-            background-color: rgba(0, 0, 0, 0.7);
-        }
-
-        .modal-content {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 10px;
-            max-width: 600px;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-
-        .modal-content button {
-            margin-top: 1rem;
-            padding: 0.5rem 1rem;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 5px;
-        }
-
-        .error {
-            color: red;
-            margin-bottom: 1rem;
-            text-align: center;
+            background-color: #4FC3F7;
         }
     </style>
 </head>
-
 <body>
-    <div class="floating-form-container">
-        <h1>EDIT REVIEW</h1>
 
-        <?php if (isset($error)): ?>
-            <div class="error"><?php echo $error; ?></div>
-        <?php endif; ?>
-
+    <div class="appointment-container">
+        <h1>Edit Review</h1>
         <form method="POST">
             <div class="form-group">
-                <label>Name</label>
-                <input type="text" name="name" value="<?php echo htmlspecialchars($row['name']); ?>" required>
+                <label>Name:</label>
+                <input type="text" name="name" value="<?= htmlspecialchars($row['name']) ?>" required>
             </div>
 
             <div class="form-group">
-                <label>Age</label>
+                <label>Age:</label>
                 <select name="age" required>
                     <?php
-                    $ages = array(
-                        "1 month",
-                        "2 months",
-                        "3 months",
-                        "4 months",
-                        "5 months",
-                        "6 months",
-                        "7 months",
-                        "8 months",
-                        "9 months",
-                        "10 months",
-                        "11 months",
-                        "1 year old",
-                        "2 years old",
-                        "3 years old",
-                        "4 years old",
-                        "5 years old",
-                        "6 years old",
-                        "7 years old",
-                        "8 years old",
-                        "9 years old",
-                        "10 years old",
-                        "11 years old",
-                        "12 years old",
-                        "13 years old",
-                        "14 years old",
-                        "15 years old",
-                        "16 years old",
-                        "17 years old",
-                        "18 years old"
+                    $ages = array_merge(
+                        ["1 month", "2 months", "3 months", "4 months", "5 months", "6 months", "7 months", "8 months", "9 months", "10 months", "11 months"],
+                        array_map(fn($y) => "$y year" . ($y > 1 ? "s" : "") . " old", range(1, 18))
                     );
-                    foreach ($ages as $age) {
-                        $selected = ($age == $row['age']) ? 'selected' : '';
-                        echo "<option value='$age' $selected>$age</option>";
+                    foreach ($ages as $ageOption) {
+                        $selected = $row['age'] === $ageOption ? 'selected' : '';
+                        echo "<option value=\"$ageOption\" $selected>$ageOption</option>";
                     }
                     ?>
                 </select>
             </div>
 
             <div class="form-group">
-                <label>Rating</label>
-                <select name="rate" required>
-                    <option value="⭐☆☆☆☆" <?php echo ($row['rate'] == '⭐☆☆☆☆') ? 'selected' : ''; ?>>⭐☆☆☆☆</option>
-                    <option value="⭐⭐☆☆☆" <?php echo ($row['rate'] == '⭐⭐☆☆☆') ? 'selected' : ''; ?>>⭐⭐☆☆☆</option>
-                    <option value="⭐⭐⭐☆☆" <?php echo ($row['rate'] == '⭐⭐⭐☆☆') ? 'selected' : ''; ?>>⭐⭐⭐☆☆</option>
-                    <option value="⭐⭐⭐⭐☆" <?php echo ($row['rate'] == '⭐⭐⭐⭐☆') ? 'selected' : ''; ?>>⭐⭐⭐⭐☆</option>
-                    <option value="⭐⭐⭐⭐⭐" <?php echo ($row['rate'] == '⭐⭐⭐⭐⭐') ? 'selected' : ''; ?>>⭐⭐⭐⭐⭐</option>
+                <label>Rate:</label>
+                <select name="rate">
+                    <?php
+                    $ratings = ["⭐☆☆☆☆", "⭐⭐☆☆☆", "⭐⭐⭐☆☆", "⭐⭐⭐⭐☆", "⭐⭐⭐⭐⭐"];
+                    foreach ($ratings as $rateOption) {
+                        $selected = $row['rate'] === $rateOption ? 'selected' : '';
+                        echo "<option value=\"$rateOption\" $selected>$rateOption</option>";
+                    }
+                    ?>
                 </select>
             </div>
 
             <div class="form-group">
-                <label>Feedback</label>
-                <textarea name="feedback" required><?php echo htmlspecialchars($row['feedback']); ?></textarea>
+                <label>Feedback:</label>
+                <textarea name="feedback" rows="5" required><?= htmlspecialchars($row['feedback']) ?></textarea>
             </div>
 
-            <input type="submit" name="update" value="Update Review" />
-            <a href="admin.php#reviews"><button type="button">Cancel</button></a>
+            <input type="submit" name="update" value="SUBMIT FEEDBACK">
         </form>
     </div>
 
 </body>
-
 </html>

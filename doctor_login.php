@@ -1,70 +1,26 @@
 <?php
 session_start();
 
-// Prevent caching
-header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
-header("Cache-Control: post-check=0, pre-check=0", false);
-header("Pragma: no-cache");
-header("Expires: 0");
-
-// Check if user is already logged in
-if (isset($_SESSION['doctor_username'])) {
-    header('Location: doctor_dashboard.php');
-    exit();
-}
-
 include 'connection.php';
 
-$errors = [];
-$formData = [];
+// if (isset($_SESSION['username'])) {
+//     header('Location: user_dashboard.php');
+//     exit();
+// }
 
 if (isset($_POST['login_me'])) {
-    $u_name = trim($_POST['u_name']);
+    $u_name = $_POST['u_name'];
     $p_pass = $_POST['pass'];
 
-    // Validate username
-    if (empty($u_name)) {
-        $errors['username'] = "Username is required";
-    }
+    $query = "SELECT * FROM `doctor_registration` WHERE username='$u_name' AND password='$p_pass'";
+    $result = mysqli_query($connect, $query);
 
-    // Validate password
-    if (empty($p_pass)) {
-        $errors['password'] = "Password is required";
-    }
-
-    // Save form data for repopulating the form
-    $formData = [
-        'username' => $u_name
-    ];
-
-    // If no validation errors, proceed with login
-    if (empty($errors)) {
-        $query = "SELECT * FROM `doctor_registration` WHERE username='$u_name' AND password='$p_pass'";
-        $result = mysqli_query($connect, $query);
-
-        if (mysqli_num_rows($result) > 0) {
-            $_SESSION['doctor_username'] = $u_name;
-            echo '<!DOCTYPE html>
-            <html>
-            <head>
-                <link rel="stylesheet" href="css/preload.css">
-                <link rel="icon" type="image/jpg" href="image/logo.jpg">
-            </head>
-            <body>
-                <div class="preloader" id="preloader">
-                    <img src="image/logo.png" alt="CHABS Logo">
-                </div>
-                <script>
-                    setTimeout(function() {
-                        window.location.href = "doctor_dashboard.php";
-                    }, 2000);
-                </script>
-            </body>
-            </html>';
-            exit();
-        } else {
-            $errors['general'] = "Invalid username or password!";
-        }
+    if (mysqli_num_rows($result) > 0) {
+        $_SESSION['doctor_username'] = $u_name;
+        header('location: doctor_dashboard.php');
+        exit();
+    } else {
+        $error = "Invalid username or password";
     }
 }
 mysqli_close($connect);
@@ -77,40 +33,144 @@ mysqli_close($connect);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <link rel="icon" type="image/png" href="image/logo.png">
     <link rel="stylesheet" href="../clinic_system/css/main.css">
+    <link rel="stylesheet" href="../clinic_system/css/validation.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat&family=Roboto&family=Noto+Sans+JP&display=swap" rel="stylesheet">
-    <title>doctor/login</title>
-    <script>
-        // Prevent back button navigation
-        window.history.pushState(null, "", window.location.href);
-        window.onpopstate = function() {
-            window.history.pushState(null, "", window.location.href);
-        };
-
-        // Check login status periodically
-        function checkLogin() {
-            fetch('check_session.php')
-                .then(response => response.json())
-                .then(data => {
-                    if (data.logged_in) {
-                        window.location.href = 'doctor_dashboard.php';
-                    }
-                });
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>Doctor Login - CHABS</title>
+    <style>
+        .login-error {
+            background-color: #fff3f3;
+            color: #dc3545;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 0 auto 20px;
+            text-align: center;
+            max-width: 300px;
+            border: 1px solid #ffcdd2;
         }
-        setInterval(checkLogin, 1000);
-    </script>
+
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header p {
+            font-size: 24px;
+            color: #102E50;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+            padding: 5px;
+            z-index: 10;
+        }
+
+        .forgot {
+            float: right;
+            font-size: 14px;
+        }
+
+        .forgot a {
+            color: #2980b9;
+            text-decoration: none;
+        }
+
+        .forgot a:hover {
+            text-decoration: underline;
+        }
+
+        .log {
+            width: 100%;
+            padding: 12px;
+            background: #102E50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .log:hover {
+            background: #2980b9;
+        }
+
+        .container {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .container a {
+            color: #2980b9;
+            text-decoration: none;
+        }
+
+        .container a:hover {
+            text-decoration: underline;
+        }
+
+        .logo {
+            display: block;
+            margin: 0 auto 20px;
+            height: 60px;
+            width: auto;
+        }
+
+        .image {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
-<style rel="stylesheet">
-    .errors {
-        color: red;
-        margin-bottom: 1rem;
-        text-align: center;
-    }
-</style>
 
 <body>
     <img src="image/signin.png" alt="signin.png" class="image">
@@ -121,47 +181,80 @@ mysqli_close($connect);
                 <p>Sign in to CHABS</p>
             </div>
 
-            <?php if (isset($errors['general'])): ?>
-                <div class="error-message errors">
-                    <?php echo htmlspecialchars($errors['general']); ?>
+            <?php if (isset($error)): ?>
+                <div class="login-error">
+                    <?php echo htmlspecialchars($error); ?>
                 </div>
             <?php endif; ?>
 
-            <div>
-                <label for="user" class="user">UserName</label><br>
-                <input type="text" name="u_name" class="u_name <?php echo isset($errors['username']) ? 'error' : ''; ?>"
-                    value="<?php echo isset($formData['username']) ? htmlspecialchars($formData['username']) : ''; ?>" required>
-                <?php if (isset($errors['username'])): ?>
-                    <div class="error-message errors"><?php echo $errors['username']; ?></div>
-                <?php endif; ?>
-                <br><br>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" name="u_name" id="username" class="form-control" required>
             </div>
 
-            <div>
-                <label for="pass" class="pas">Password <span class="forgot"><a href="doc_forgot.php" class="forgot1">Forgot password?</a></span></label><br>
-                <input type="password" name="pass" class="pass <?php echo isset($errors['password']) ? 'error' : ''; ?>" required>
-
-                <?php if (isset($errors['password'])): ?>
-                    <div class="error-message errors"><?php echo $errors['password']; ?></div>
-                <?php endif; ?>
-                <br><br>
+            <div class="form-group">
+                <label for="password">
+                    Password
+                    <span class="forgot">
+                        <a href="forgot.php">Forgot password?</a>
+                    </span>
+                </label>
+                <div class="password-container">
+                    <input type="password" name="pass" id="password" class="form-control" required>
+                    <span class="password-toggle" onclick="togglePassword()">
+                        <i class="fas fa-eye" id="toggleIcon"></i>
+                    </span>
+                </div>
             </div>
 
-            <input type="submit" name="login_me" value="Login" class="log" style="padding: 7px 10px 7px 20px; width: 116%;"><br><br>
+            <button type="submit" name="login_me" class="log">Login</button>
         </form>
 
-        <br><br>
         <div class="container">
-            Don`t Have an account? | <span><a href=" doctor_registration.php" class="register"></span>Sign Up</a>
+            Don't have an account? | <a href="doctor_registration.php">Sign Up</a>
+        </div>
+
+        <div class="container-div">
+            <a href="dashboard.php#terms" class="condition">Terms</a> |
+            <a href="dashboard.php#terms" class="condition">Privacy</a> |
+            <a href="dashboard.php#reviews" class="condition">Contact Chabs</a>
         </div>
     </div>
 
-    <div class="container-div">
-        <a href="dashboard.php#terms" class="condition">Terms | </a>
-        <a href="dashboard.php#terms" class="condition">Privacy | </a>
-        <a href="dashboard.php#reviews" class="condition">Contact Chabs</a>
-    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form');
+            const username = document.getElementById('username');
+            const password = document.getElementById('password');
 
+            form.addEventListener('submit', function(e) {
+                if (username.value.trim() === '' || password.value.trim() === '') {
+                    e.preventDefault();
+                    const error = document.querySelector('.login-error') || document.createElement('div');
+                    error.className = 'login-error';
+                    error.textContent = 'Please fill in all fields';
+                    if (!document.querySelector('.login-error')) {
+                        form.insertBefore(error, form.firstChild);
+                    }
+                }
+            });
+        });
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+    </script>
 </body>
 
 </html>
