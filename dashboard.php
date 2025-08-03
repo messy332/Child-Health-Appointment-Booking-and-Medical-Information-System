@@ -127,8 +127,8 @@ if (isset($_POST['sub'])) {
             <?php endif; ?>
         }
     </script>
-    <link rel="stylesheet" href="../clinic_system/js/dashboard.js">
-    <link rel="stylesheet" href="../clinic_system/css/dashboard.css">
+    <script src="../clinic_system/js/dashboard.js?<?php echo time(); ?>"></script>
+    <link rel="stylesheet" href="../clinic_system/css/dashboard.css?<?php echo time(); ?>">
     <link rel="icon" type="image/png" sizes="64x64" href="../clinic_system/image/logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Noto+Sans+JP&family=Noto+Sans+TC&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
