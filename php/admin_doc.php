@@ -144,8 +144,8 @@ if (isset($_POST['sub'])) {
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <link rel="icon" type="image/png" href="image/logo.png">
-    <link rel="stylesheet" href="../clinic_system/css/main.css">
+    <link rel="icon" type="../image/png" href="../image/logo.png">
+    <link rel="stylesheet" href="../css/main.css?<?php echo time();?>">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat&family=Roboto&family=Noto+Sans+JP&display=swap" rel="stylesheet">
     <title>doctor/registration</title>
     <script>
@@ -290,7 +290,7 @@ if (isset($_POST['sub'])) {
 <body>
     <div class="registration-form">
         <div class="logo-container">
-            <img src="image/logo.png" alt="CHABS Logo" class="logo">
+            <img src="../image/logo.png" alt="CHABS Logo" class="logo">
         </div>
         <div class="form-header">
             <h2>Doctor Registration</h2>

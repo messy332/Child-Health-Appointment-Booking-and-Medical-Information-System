@@ -115,8 +115,8 @@ mysqli_close($connect);
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <link rel="icon" type="image/png" href="image/logo.png">
-    <link rel="stylesheet" href="../clinic_system/css/main.css">
+    <link rel="icon" type="../image/png" href="../image/logo.png">
+    <link rel="stylesheet" href="../css/main.css?<?php echo time(); ?>">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat&family=Roboto&family=Noto+Sans+JP&display=swap" rel="stylesheet">
     <title>https://login.com</title>
     <script>
@@ -165,10 +165,10 @@ mysqli_close($connect);
 </style>
 
 <body onload="checkLogin();" onpageshow="if (event.persisted) checkLogin();" onunload="">
-    <img src="image/signin.png" alt="signin.png" class="image">
+    <img src="../image/signin.png" alt="signin.png" class="image">
     <div class="form-container">
         <form action="login.php" method="POST" class="form">
-            <img src="image/logo.png" alt="logo.png" class="logo">
+            <img src="../image/logo.png" alt="logo.png" class="logo">
             <div class="header">
                 <p>Sign in to CHABS</p>
             </div>

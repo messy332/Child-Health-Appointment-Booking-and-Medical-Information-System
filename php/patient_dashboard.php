@@ -44,9 +44,9 @@ $user = mysqli_fetch_assoc($result);
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="../clinic_system/css/pat_dash.css">
+    <link rel="stylesheet" href="../css/pat_dash.css?<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="icon" type="image/png" href="image/logo.png">
+    <link rel="icon" type="../image/png" href="image/logo.png">
 
     <title>patient/dashboard</title>
     <script>
@@ -267,7 +267,7 @@ $user = mysqli_fetch_assoc($result);
                     </div>
                 </div>
             </nav>
-            <img src="image/sidev.png" alt="sidev.png" class="image7">
+            <img src="../image/sidev.png" alt="sidev.png" class="image7">
 
             <div class="container4">
                 <div class="container8">
@@ -502,7 +502,7 @@ $user = mysqli_fetch_assoc($result);
                     <div class="">
                         <table class="table_100">
                             <tr class="row_20">
-                                <img src="image/rx.png" alt="rx.png" class="rx">
+                                <img src="../image/rx.png" alt="rx.png" class="rx">
                                 <th>Patient Id</th>
                                 <th>Medicine</th>
                                 <th>Dosage</th>
@@ -540,12 +540,12 @@ $user = mysqli_fetch_assoc($result);
             <nav class="navi1">
                 <div class="container"></div>
             </nav>
-            <img src="image/condition.png" alt="condition.png" class="condition">
+            <img src="../image/condition.png" alt="condition.png" class="condition">
             <div>
-                <img src="image/chabs_phone.jpg" alt="chabs_phone.png" class="image5">
+                <img src="../image/chabs_phone.jpg" alt="chabs_phone.png" class="image5">
             </div>
             <div>
-                <img src="image/chabs_phone.jpg" alt="chabs_phone.png" class="image6">
+                <img src="../image/chabs_phone.jpg" alt="chabs_phone.png" class="image6">
             </div>
             <div class="terma">
                 <div class="terms2" style="text-align: justify;padding: 5px;">
@@ -645,7 +645,7 @@ $user = mysqli_fetch_assoc($result);
 
             <form action="reviews.php" method="POST" class="form">
 
-                <img src="image/logo.png" alt="logo.png" class="images1">
+                <img src="../image/logo.png" alt="logo.png" class="images1">
                 <h2 class="logon">CHABS</h2>
                 <br><br>
                 <label for="">Name </label>
