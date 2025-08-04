@@ -1,0 +1,319 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+        .preloader img {
+            width: 150px; /* Adjust size as needed */
+            height: auto;
+            margin-bottom: 10px;
+        }
+        .preloader h1 {
+            font-size: 24px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="preloader" id="preloader">
+        <img src="image/LOGO.png" alt="CHABS Logo">
+        <h1>CHABS</h1>
+    </div>
+    
+    <script>
+        window.onload = function() {
+            setTimeout(() => {
+                document.getElementById("preloader").style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById("preloader").style.display = "none";
+                }, 500);
+            }, 2000);
+        };
+    </script>
+</body>
+</html> -->
+
+<!-- Animation -->
+<!-- Versio2 -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Offcanvas Navbar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #212529;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Toggler Button */
+        .navbar-toggler {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Offcanvas Sidebar */
+        .offcanvas {
+            position: fixed;
+            top: 0;
+            right: -250px;
+            width: 250px;
+            height: 100%;
+            background-color: #343a40;
+            color: white;
+            transition: right 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+        }
+
+        .offcanvas.show {
+            right: 0;
+        }
+
+        .offcanvas-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #555;
+        }
+
+        .offcanvas-title {
+            font-size: 18px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* Offcanvas Body */
+        .offcanvas-body {
+            flex-grow: 1;
+            padding-top: 10px;
+        }
+
+        .nav-item {
+            list-style: none;
+            margin: 10px 0;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            display: block;
+            padding: 5px 0;
+        }
+
+        .nav-link:hover {
+            color: #17a2b8;
+        }
+
+        /* Search Form */
+        .search-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 5px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .search-button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            margin-left: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background-color: #218838;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">Offcanvas Dark Navbar</a>
+        <button class="navbar-toggler" onclick="toggleOffcanvas()">☰</button>
+    </nav>
+
+    <div class="offcanvas" id="offcanvas">
+        
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Dark Offcanvas</h5>
+            <button class="close-btn" onclick="toggleOffcanvas()">✖</button>
+        </div>
+
+        <div class="offcanvas-body">
+            <ul>
+                <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Link</a></li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Dropdown ▼</a>
+                    <ul>
+                        <li><a href="#" class="nav-link">Action</a></li>
+                        <li><a href="#" class="nav-link">Another Action</a></li>
+                        <li><hr></li>
+                        <li><a href="#" class="nav-link">Something Else</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <form class="search-form">
+                <input type="text" class="search-input" placeholder="Search">
+                <button type="submit" class="search-button">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleOffcanvas() {
+            document.getElementById("offcanvas").classList.toggle("show");
+        }
+    </script>
+
+</body> -->
+
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide In Animation</title>
+    <style>
+        @keyframes slideIn {
+            0% {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: rgb(131, 131, 140);
+            position: relative;
+            animation: slideIn 2s ease-in-out;
+        }
+
+        /* Centering the box */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="box"></div>
+    </div>
+
+</body>
+</html>
+</html> -->
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floating Image</title>
+    <style>
+        .floating-img {
+            position: fixed; 
+            bottom: 10px; /* Distance from the bottom */
+            left: 10px; /* Distance from the left */
+            width: 100px; /* Adjust as needed */
+            height: auto; /* Keeps aspect ratio */
+        }
+    </style>
+</head>
+<body>
+
+    <img src="../image/logo.png" class="floating-img" alt="Floating Image">
+
+    <div style="height: 2000px;"> 
+        Scroll down to see the effect 
+    </div>
+
+</body>
+</html> -->
+
