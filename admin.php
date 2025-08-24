@@ -449,7 +449,7 @@ if (isset($_GET['global_search']) && !empty($_GET['global_search'])) {
                 <div class="container1">Dashboard</div>
             </nav>
 
-            <img src="image/name.png" alt="name.png" class="logo">
+            <img src="./image/name1.png" alt="name.png" class="logo">
 
             <div class="global-search">
                 <form method="GET" action="">

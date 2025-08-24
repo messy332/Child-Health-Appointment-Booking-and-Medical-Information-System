@@ -248,7 +248,7 @@ header("Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0")
                 <div class="container1">Dashboard</div>
             </nav>
 
-            <img src="image/name.png" alt="name.png" class="logo">
+            <img src="image/name1.png" alt="name.png" class="logo">
 
             <div class="container"> <!-- correct spelling -->
                 <div class="container6"><i class='bx bx-laptop lap'></i>
